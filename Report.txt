@@ -11,6 +11,7 @@ from Data Cleaning i went straight to univariate analysis checking for outlier, 
 2. volatile acide has outliers, highly skewed and distrubuted
 3. citric acide has outliers, highly skewed and distributed
 4. residual sugar, chlorides, total sulphur, sulphur dioxide(fairly symmetric) have outlier and are rightly skewed except total sulphur that is fairly assymetric
+
 3.4 : Report
 
 
@@ -44,3 +45,48 @@ Class 1: 18 correct vs 17 misclassified as class 3
 Class 2: 1 correct vs 26 misclassified as class 3
 
 Class 3: 429 correct, but 67 misclassified as class 0
+Interpretation
+
+This pattern often occurs when:
+
+The dataset is imbalanced (class 3 may have the majority of samples).
+
+The logistic regression model cannot capture non-linear relationships in the data.
+
+Feature scaling or encoding may not be optimized.
+
+
+
+for decision Tree:
+Analysis of Decision Tree Confusion Matrix
+
+The model performs better than Logistic Regression, showing more balanced predictions across all classes.
+
+Class 3 still dominates, with 356 correct predictions, but misclassifications across other classes are still significant.
+
+Class 0 shows moderate accuracy (108 correct), though a large portion (106 samples) is still misclassified as class 3.
+
+Class 1 and Class 2 perform the worst, with very few correct predictions (4 and 2 respectively) and many errors.
+
+There is evidence of class overlap — several samples from classes 0 and 3 are being confused with each other.
+
+Interpretation
+
+The Decision Tree captures some non-linear patterns that Logistic Regression missed, but it still suffers from class imbalance and possible overfitting.
+
+The diagonal dominance (especially for class 3) indicates bias toward the majority class.
+
+Minor classes (1 and 2) need better representation or model tuning.
+
+
+
+
+
+
+
+
+
+
+
+
+T
