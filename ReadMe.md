@@ -1,0 +1,2 @@
+In this exam, i did the data analysis of white wine data and trained classification model with it.
+After that i created a backend module that where users can select qualities and as well see the machine predict the quality of wine

@@ -1,0 +1,46 @@
+1.6 Report:
+The dataset contains 12 columns and 4,897 rows. Upon inspection, there were no missing values, ensuring data completeness. However, 937 duplicate rows were identified and removed to maintain data integrity and avoid bias in model training.
+
+All columns were of type float64, except the quality column, which was originally int64. To enhance interpretability and support categorical analysis, the quality column was converted into categorical labels — Good, Best, Bad, and Average — based on its numeric ratings.
+
+This process ensured the dataset was clean, consistent, and ready for analysis or modeling.
+
+
+from Data Cleaning i went straight to univariate analysis checking for outlier, skewness and distribution. The report are below:
+1. Fixed acidity has outlier, moderately skewed and evenly distributed
+2. volatile acide has outliers, highly skewed and distrubuted
+3. citric acide has outliers, highly skewed and distributed
+4. residual sugar, chlorides, total sulphur, sulphur dioxide(fairly symmetric) have outlier and are rightly skewed except total sulphur that is fairly assymetric
+3.4 : Report
+
+
+Bivariate analysis with correlation to quality:
+alcohol, sulphate, free sulfuldioxide, citric acid are all correlated to the target class while density, chlorides, volatile acidity, ph, residual sugar have negative correlation
+
+
+
+Accuracy: shows that the machine is able to predict averagely at the rate of 59% (0.59)
+Precision: for average wine, the model is able to predict correctly 46% while for bad wine was able to 
+predit woefully beacause of the support (the sample it is trained with) is very smal at just 35 while the
+ machine predicted better for Average wine because it has 235 data samples to learn more.
+
+for Best the machine has 0.11 precision of correct prediction because it was only trainef with 27 support 
+while Good does better because it was trained with 496 support and recall 72% of the data. 
+
+Analysis of Logistic Regression Confusion Matrix
+
+The model’s predictions are highly imbalanced, with most predictions concentrated in class 3.
+
+Classes 0, 1, and 2 have very few or no correct predictions, indicating that the model struggles to distinguish among these categories.
+
+Class 3 shows the highest correct predictions (429 correctly classified), suggesting the model is biased toward predicting class 3 regardless of the input.
+
+For example:
+
+Class 0: 112 correct vs 123 misclassified as class 3
+
+Class 1: 18 correct vs 17 misclassified as class 3
+
+Class 2: 1 correct vs 26 misclassified as class 3
+
+Class 3: 429 correct, but 67 misclassified as class 0
